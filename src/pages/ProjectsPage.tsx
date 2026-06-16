@@ -26,6 +26,13 @@ const filters: { id: Category; label: string }[] = [
   { id: "ai", label: "AI Integration" },
 ];
 
+const mobileLabels: Record<Category, string> = {
+  all: "All",
+  mobile: "Mobile",
+  data: "Data",
+  ai: "AI",
+};
+
 const projects: Project[] = [
   {
     id: "mico",
@@ -191,7 +198,7 @@ export default function ProjectsPage() {
         </section>
 
         <section className="mx-auto mb-8 md:mb-12 max-w-container-max px-margin-mobile md:px-margin-desktop w-full">
-          <div className="flex flex-wrap gap-3 md:gap-8 border-b border-stroke-subtle pb-3 md:pb-4 overflow-x-auto">
+          <div className="flex flex-nowrap md:flex-wrap gap-3 md:gap-8 border-b border-stroke-subtle pb-3 md:pb-4 overflow-x-auto">
             {filters.map((filter) => {
               const isActive = activeFilter === filter.id;
               return (
@@ -199,13 +206,14 @@ export default function ProjectsPage() {
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`-mb-[18px] pb-4 font-label-caps text-label-caps text-xs sm:text-sm transition-all whitespace-nowrap ${
+                  className={`md:-mb-[18px] pb-4 px-3 sm:px-4 min-w-max font-label-caps text-label-caps text-xs sm:text-sm transition-all whitespace-nowrap ${
                     isActive
                       ? "border-b-2 border-primary text-primary"
                       : "text-on-surface-variant hover:text-primary"
                   }`}
                 >
-                  {filter.label}
+                  <span className="hidden sm:inline">{filter.label}</span>
+                  <span className="sm:hidden">{mobileLabels[filter.id]}</span>
                 </button>
               );
             })}
